@@ -1,5 +1,7 @@
 pacman-contrib
 zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
 foot
 starship
 fish

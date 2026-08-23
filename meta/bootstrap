@@ -1,4 +1,3 @@
 #!/usr/bin/env bash
-# vim: filetype=bash
+chsh $(which zsh)
 
-echo "Hello, Gamers!"

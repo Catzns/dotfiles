@@ -2,7 +2,8 @@ waybar.json	~/.config/waybar/config.jsonc
 waybar.css	~/.config/waybar/style.css
 swaync.json	~/.config/swaync/config.json
 swaync.css	~/.config/swaync/style.css
-
+kitty.conf	~/.config/kitty/kitty.conf
+emacs/	~/.config/emacs
 hypr/land/init.lua	~/.config/hypr/hyprland.lua
 hypr/land/	~/.config/hypr/land
 hypr/idle.conf	~/.config/hypr/hypridle.conf
