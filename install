@@ -124,8 +124,9 @@ function archive-old-files {
          if [ -f "$TARGET" ] || [ -d "$TARGET" ] && ! [ -L "$TARGET" ]; then
             printf "   - $ARCHIVE\n"
             if ! $DRYRUN; then
+               ARCHIVE="$DATAHOME/$ARCHIVE"
                mkdir -p $(dirname "$ARCHIVE")
-               cp -r "$TARGET" "$DATAHOME/$ARCHIVE"
+               cp -r "$TARGET" "$ARCHIVE"
             fi
             break
          fi
@@ -149,7 +150,8 @@ function build-symlinks {
             local DIR=$(dirname "$DEST")
             if ! $DRYRUN; then
                mkdir -p "$DIR"
-               ln -srf "$TARGET" "$DEST"
+               ln -nsrf "$TARGET" "$DEST"
+
             fi
          done
       done < $LINK
