@@ -1,4 +1,6 @@
-(use-package emacs
+;; -*- lexical-binding: t; -*-
+
+:(use-package emacs
   :init
   (let ((user-custom-file (expand-file-name "lisp/custom.el" user-emacs-directory)))
     (unless (file-exists-p user-custom-file)

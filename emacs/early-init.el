@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;;; Stealing a lot of startup optimizations from bbatsov and hlissner :]
 ;; Set persistent state directories based on XDG compliance
 (setq no-littering-etc-directory

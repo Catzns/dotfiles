@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;;; Ensure installation of Elpaca package manager
 (defvar elpaca-installer-version 0.12)
 ;; Live in XDG directories if they exist, fall back to user directory if not

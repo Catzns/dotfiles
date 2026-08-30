@@ -126,7 +126,8 @@ function archive-old-files {
             if ! $DRYRUN; then
                ARCHIVE="$DATAHOME/$ARCHIVE"
                mkdir -p $(dirname "$ARCHIVE")
-               cp -r "$TARGET" "$ARCHIVE"
+					[ -d "$ARCHIVE" ] && ! [ -L "$ARCHIVE" ] && rm -r "$ARCHIVE"
+               mv "$TARGET" "$ARCHIVE"
             fi
             break
          fi
@@ -151,7 +152,6 @@ function build-symlinks {
             if ! $DRYRUN; then
                mkdir -p "$DIR"
                ln -nsrf "$TARGET" "$DEST"
-
             fi
          done
       done < $LINK
@@ -167,7 +167,7 @@ function install-per-pm {
          pkgs=$(comm -23 <(pacman -Sql | sort) <(pacman -Qqe | sort))
          pkgs=$(comm -12 <(sort <<< $(tr "\t " "\n\n" <<< $(cat "${FPACKAGES[@]}"))) <(printf "%s\n" "${pkgs[@]}"))
          if [ -z "$pkgs" ]; then return; fi
-         amount=$(pacman -Sp --needed $pkgs)
+         amount=$(pacman -Sp --needed --asexplicit $pkgs)
          amount=$(wc -l <<< $amount)
          printf "Installing $amount packages with pacman:\n"
          if $DRYRUN; then
