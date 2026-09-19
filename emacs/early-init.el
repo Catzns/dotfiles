@@ -68,11 +68,14 @@
 ;; Prevent unncessary frame sizing and startup screen initialization
 (unless noninteractive
   (setq frame-inhibit-implied-resize t)
-  ;; Don't want no toolbar, Don't want no menu either
+  ;; Don't want no toolbar, Don't want no scrollbar either
   (push '(tool-bar-lines . 0) default-frame-alist)
   (setq tool-bar-mode nil)
-  ;; (push '(menu-bar-lines . 0) default-frame-alist)
-  ;; (setq menu-bar-mode nil)
+  (push '(menu-bar-lines . 0) default-frame-alist)
+  (setq menu-bar-mode nil)
+  (push '(vertical-scroll-bars . nil) default-frame-alist)
+  (push '(horizontal-scroll-bars . nil) default-frame-alist)
+  (setq scroll-bar-mode nil)
   
   ;; I don't want the GNU screen or text in my scratch buffer on startup
   (setq inhibit-startup-screen t

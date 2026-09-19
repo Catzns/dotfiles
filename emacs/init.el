@@ -29,7 +29,7 @@
                   (emacs (concat invocation-directory invocation-name))
                   ((zerop (call-process emacs nil buffer nil "-Q" "-L" "." "--batch"
                                         "--eval" "(byte-recompile-directory \".\" 0 'force)")))
-                  ((require 'elpaca))
+                 ((require 'elpaca))
                   ((elpaca-generate-autoloads "elpaca" repo)))
             (progn (message "%s" (buffer-string)) (kill-buffer buffer))
           (error "%s" (with-current-buffer buffer (buffer-string))))
@@ -42,6 +42,7 @@
 (elpaca `(,@elpaca-order))
 (elpaca elpaca-use-package
   (elpaca-use-package-mode))
+(setq use-package-always-ensure t)
 
 ;;; Keep user directory clean for earth day
 (use-package no-littering
@@ -51,5 +52,7 @@
 
 ;;; Add config directories to load paths, and then load configs
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory) t)
+(require 'completers)
 (require 'aesthetic)
+(require 'keybinds)
 (require 'config)
