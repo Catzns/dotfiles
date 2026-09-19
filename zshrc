@@ -126,6 +126,7 @@ function y() {
 alias yazi="y"
 
 alias userctl="systemctl --user"
+alias e="emacsclient -nw -a ''"
 
 # [[ USER OPTIONS ]]
 if [ -z $NVIM ]; then

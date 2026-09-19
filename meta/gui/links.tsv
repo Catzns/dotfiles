@@ -12,3 +12,4 @@ rofi/emoji.rasi	~/.config/rofi/emoji.rasi
 rofi/power.rasi	~/.config/rofi/power.rasi
 rofi/power.sh	~/.config/rofi/scripts/power.sh
 rofi/tokyonight.rasi	~/.config/rofi/themes/tokyonight.rasinc
+rofimoji.rc	~/.config/rofimoji.rc
