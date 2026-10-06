@@ -1,4 +1,7 @@
-;; -*- lexical-binding: t; -*-
+;;; aesthetic --- -*- lexical-binding: t; -*-
+;;; Commentary:
+;;; Code:
+
 (add-to-list 'default-frame-alist '(font . "JetBrainsMono NF-13"))
 
 ;; Replace vertical-border with window-divider in graphical frames
@@ -32,6 +35,8 @@
        `(mode-line-inactive ((t (:background ,tokyo-bg-dark :foreground ,tokyo-fg-gutter :underline ,(not (display-graphic-p))))))
        '(doom-modeline-panel ((t (:inherit 'mode-line))))
        `(line-number-current-line ((t (:background ,tokyo-bg-line))))
+       `(highlight-indent-guides-character-face ((t (:foreground ,tokyo-indent))))
+       `(highlight-indent-guides-top-character-face ((t (:foreground ,tokyo-fg-gutter))))
        '(hs-ellipsis ((t (:inherit (shadow default)))))
        `(separator-line ((t (:background "unspecified" :foreground ,tokyo-fg-gutter :underline t))))
        `(vertical-border ((t (:background ,tokyo-bg-dark :foreground ,tokyo-fg-gutter)))))))
@@ -87,4 +92,17 @@
   :commands rainbow-delimiters-mode
   :hook (prog-mode . rainbow-delimiters-mode))
 
-(provide 'aesthetic)
+(use-package indent-bars
+  :hook (prog-mode . indent-bars-mode)
+  :custom
+  (indent-bars-depth-update-delay 0)
+  (indent-bars-no-descend-lists 'skip)
+  (indent-bars-starting-column 0)
+  (indent-bars-spacing-override 1)
+  (indent-bars-color '(fill-column-indicator))
+  (indent-bars-color-by-depth nil)
+  (indent-bars-highlight-current-depth '(:face fringe :pattern "."))
+  (indent-bars-pattern "."))
+
+(provide '+aesthetic)
+;;; +aesthetic.el ends here

@@ -1,5 +1,9 @@
-;; -*- lexical-binding: t; -*-
+;; init --- -*- lexical-binding: t; -*-
+;;; Commentary:
+;;; Code:
 
+(profiler-start 'cpu+mem)
+(add-hook 'emacs-startup-hook #'profiler-stop)
 ;;; Ensure installation of Elpaca package manager
 (defvar elpaca-installer-version 0.12)
 ;; Live in XDG directories if they exist, fall back to user directory if not
@@ -42,7 +46,8 @@
 (elpaca `(,@elpaca-order))
 (elpaca elpaca-use-package
   (elpaca-use-package-mode))
-(setq use-package-always-ensure t)
+(custom-set-variables '(use-package-always-ensure t)
+                      '(use-package-compute-statistics t))
 
 ;;; Keep user directory clean for earth day
 (use-package no-littering
@@ -51,8 +56,15 @@
   (no-littering-theme-backups))
 
 ;;; Add config directories to load paths, and then load configs
-(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory) t)
-(require 'completers)
-(require 'aesthetic)
-(require 'keybinds)
-(require 'config)
+(let ((path (expand-file-name "lisp/" user-emacs-directory))
+      (dirs '("lang")))
+  (add-to-list 'load-path path t)
+  (defvar user-trusted-path (list path)
+    "List of user-defined directories to search for files to load.  See `load-path'.")
+  (dolist (dir dirs)
+    (add-to-list 'user-trusted-path (concat path dir "/"))
+    (add-to-list 'load-path (concat path dir))))
+(require 'include)
+
+(provide 'init)
+;;; init.el ends here

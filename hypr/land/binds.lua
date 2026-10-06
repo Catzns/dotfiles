@@ -120,3 +120,8 @@ hl.bind('XF86AudioPrev', hl.dsp.exec_cmd 'playerctl previous', { locked = true }
 hl.bind('Print', hl.dsp.exec_cmd(s.screenshot 'snippet'))
 hl.bind(k 'Print', hl.dsp.exec_cmd(s.screenshot 'select'))
 hl.bind('ALT + Print', hl.dsp.exec_cmd 'hyprpicker -rau 64 -s 4')
+
+-- OBS & LiveSplit shortcuts
+for _, key in ipairs({ 'bracketleft', 'bracketright', 'backslash', 'Return', 'Backspace' }) do
+	hl.bind('ALT + ' .. key, hl.dsp.pass { window = "class:com.obsproject.Studio" })
+end

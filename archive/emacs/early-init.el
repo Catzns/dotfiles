@@ -1,15 +1,17 @@
-;; -*- lexical-binding: t; -*-
+;;; early-init --- -*- lexical-binding: t; -*-
+;;; Commentary:
+;;; Code:
 
 ;;; Stealing a lot of startup optimizations from bbatsov and hlissner :]
 ;; Set persistent state directories based on XDG compliance
-(setq no-littering-etc-directory
+(defvar no-littering-etc-directory
       (if (getenv "XDG_DATA_HOME")
 	  (substitute-in-file-name "$XDG_DATA_HOME/emacs/")
-	(expand-file-name "etc/" user-emacs-directory))
-      no-littering-var-directory
-      (if (getenv "XDG_CACHE_HOME")
-	  (substitute-in-file-name "$XDG_CACHE_HOME/emacs/")
-	(expand-file-name "var/" user-emacs-directory)))
+	(expand-file-name "etc/" user-emacs-directory)))
+(defvar no-littering-var-directory
+ (if (getenv "XDG_CACHE_HOME")
+     (substitute-in-file-name "$XDG_CACHE_HOME/emacs/")
+   (expand-file-name "var/" user-emacs-directory)))
 (setq package-user-dir no-littering-var-directory)
 (startup-redirect-eln-cache no-littering-var-directory)
 ;; Disable default package manager to make way for elpaca
@@ -122,4 +124,5 @@
     (let ((custom-load-recursion t))
       (apply fn args))))
 
-;;; early-init ends here
+(provide 'early-init)
+;;; early-init.el ends here
