@@ -1,0 +1,301 @@
+[include]
+autoload = false
+
+# SHELL
+[shell]
+font_family = "IBM Plex Sans"
+time_format = "{:%I:%M %p}"
+niri_overview_type_to_launch_enabled = false
+polkit_colorize_icons = true
+polkit_agent = true
+show_location = true
+clipboard_image_action_command = ""
+
+[shell.privacy]
+mic_filter_regex = "com.obsproject.Studio"
+cam_filter_regex = "com.obsproject.Studio"
+screen_filter_regex = "com.obsproject.Studio"
+
+[shell.animation]
+speed = 0.75
+
+[shell.panel]
+launcher_placement = "attached"
+clipboard_placement = "attached"
+session_position = "top_right"
+open_near_click_control_center = true
+open_near_click_launcher = true
+open_near_click_clipboard = true
+open_near_click_session = true
+
+[shell.launcher]
+layout = "simple"
+category_icons_only = true
+app_grid = true
+track_usage = true
+sort_by_usage = true
+pinned = ["kitty", "firefox", "emacsclient", "discord", "steam", "thunar", "org.xfce.ristretto", "io.github.celluloid_player.Celluloid", "blender", "org.kde.krita", "gimp", "org.inkscape.Inkscape", "com.obsproject.Studio", "org.kde.kdenlive", "audacity"]
+
+[shell.session]
+position = "top_right"
+show_shortcuts = false
+
+[[shell.session.actions]]
+  action = "lock"
+
+[[shell.session.actions]]
+  action = "logout"
+
+[[shell.session.actions]]
+  action = "reboot"
+
+[[shell.session.actions]]
+  action = "shutdown"
+  variant = "destructive"
+
+[shell.launcher.providers.calculator]
+prefix = "c"
+
+[shell.launcher.providers.emoji]
+prefix = "e"
+
+[shell.launcher.providers.session]
+prefix = "s"
+
+[shell.launcher.providers.windows]
+prefix = "w"
+
+[shell.window_switcher]
+colorize_icons = false              # tint application icons with shell.app_icon_color
+style = "carousel"                  # carousel | compact | grid | icons
+mru = false                         # order windows by most recently used (Alt+Tab) instead of workspace layout
+show_caption = true                 # show window titles and application names below previews
+show_count = true                   # show the current and total window count above the previews
+show_app_icon = true                # show application icons over window previews
+
+[shell.screen_corners]
+enabled = true
+size = 7
+
+[control_center]
+sidebar_section = "none"
+show_avatar_border = false
+hidden_tabs = ["calendar"]
+
+[nightlight]
+enabled = true
+temperature_day = 5800
+temperature_night  = 3400
+
+[weather]
+unit = "fahrenheit"
+
+[brightness]
+enable_ddcutil = true
+
+[location]
+auto_locate = true
+
+[calendar]
+enabled = false
+
+[[control_center.shortcuts]]
+  type = "wifi"
+
+[[control_center.shortcuts]]
+  type = "bluetooth"
+
+[[control_center.shortcuts]]
+  type = "caffeine"
+
+[[control_center.shortcuts]]
+  type = "nightlight"
+
+[[control_center.shortcuts]]
+  type = "audio"
+
+[[control_center.shortcuts]]
+  type = "mic_mute"
+
+[wallpaper]
+enabled = false
+
+# THEME
+[theme]
+builtin = "Tokyo-Night"
+
+[theme.templates]
+builtin_ids = ["gtk3", "gtk4", "qt", "kcolorscheme"]
+community_ids = ["discord", "steam", "obs"]
+
+# NOTIFICATIONS
+[notification]
+show_actions = true           # show action buttons; when false, clicking a toast triggers its default action
+keep_dismissed_in_history = false
+follow_focused_output = true
+offset_x = 12
+offset_y = 8
+
+[osd]
+position_vertical = "top_right"
+orientation = "vertical"
+offset_x = 12
+offset_y = 8
+
+[osd.kinds]
+wifi = false
+bluetooth = false
+power_profile = false
+caffeine = false
+nightlight = false
+dnd = false
+lock_keys = false
+keyboard_layout = false
+media = false
+media_volume = false
+privacy = false
+
+# LOCK SCREEN
+[lockscreen]
+blurred_desktop = true
+transition = ["fade"]
+transition_duration = 333
+blur_intensity = 1
+
+# IDLE
+[idle]
+behavior_order = ["screen", "lock"]
+
+[idle.behavior.screen]
+timeout = 300
+action = "screen_off"
+
+[idle.behavior.lock]
+timeout = 300
+action = "lock"
+
+# BAR
+[bar.main]
+thickness = 24
+border = "outline_variant"
+border_width = 2
+contact_shadow = false
+panel_overlap = 2
+compositor_blur = false
+radius = 3
+margin_ends = 0
+margin_edge = 0
+margin_opposite_edge = 2
+padding = 1
+widget_spacing = 3
+scale = 1.18
+font_family = "JetBrainsMono NFP"
+font_weight = 800
+shadow = false
+capsule = true
+capsule_fill = "surface"
+capsule_thickness = 0.85
+capsule_padding = 3
+capsule_radius = 4
+capsule_border_width = 0
+
+start  = ["workspaces"]
+center = ["privacy", "date", "launcher", "clock"]
+end    = ["tray", "group:sys", "spacer", "group:audio", "spacer", "group:utils", "spacer", "session"]
+
+[[bar.main.capsule_group]]
+  id = "sys"
+  members = ["ram", "cpu", "gpu", "battery"]
+  fill = "surface"
+  padding = 0
+  widget_spacing = 8
+
+[[bar.main.capsule_group]]
+  id = "audio"
+  members = ["volume", "mic"]
+  fill = "surface"
+  foreground = "secondary"
+  padding = 0
+  widget_spacing = 8
+
+[[bar.main.capsule_group]]
+  id = "utils"
+  members = ["bluetooth", "network", "clipboard", "notifications"]
+  fill = "surface"
+  padding = 0
+  widget_spacing = 4
+
+[[bar.main.capsule_group]]
+  id = "session"
+  members = ["session"]
+  fill = "outline_variant"
+
+[widget.spacer]
+type = "spacer"
+length = 16
+
+[widget.workspaces]
+focused_output_only = true
+occupied_color = "primary_container"
+empty_color = "surface_container_highest"
+active_pill_size = 2
+font_scale = 1.25
+
+[widget.privacy]
+interactive = false
+active_color = "error_container"
+
+[widget.date]
+interactive = false
+format = "{:%a, %d}"
+
+[widget.launcher]
+anchor = true
+glyph = "apps-filled"
+color = "primary"
+
+[widget.clock]
+interactive = false
+format = "{:%-I:%M %p}"
+
+[widget.tray]
+peek = true
+glyph_position = "after"
+
+[widget.ram]
+color = "primary"
+
+[widget.cpu]
+stat = "cpu_temp"
+glyph = "temperature"
+color = "#7DCFFF"
+
+[widget.gpu]
+type = "sysmon"
+stat = "gpu_temp"
+color = "tertiary"
+
+[widget.battery]
+display_mode = "graphic"
+device = "BAT0"
+color = "tertiary"
+
+[widget.mic]
+type = "volume"
+device = "input"
+
+[widget.network]
+show_label = false
+show_vpn_label = true
+color = "primary"
+
+[widget.clipboard]
+color = "tertiary"
+
+[widget.notifications]
+color = "#E0AF68"
+
+[widget.session]
+capsule_fill = "outline_variant"
+capsule_radius = 2
+color = "error"
