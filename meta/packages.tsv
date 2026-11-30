@@ -2,7 +2,7 @@ pacman-contrib
 zsh
 zsh-autosuggestions
 zsh-syntax-highlighting
-emacs
+emacs-wayland
 yazi
 ripgrep
 fd
