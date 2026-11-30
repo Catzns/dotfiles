@@ -1,15 +1,4 @@
-waybar.json	~/.config/waybar/config.jsonc
-waybar.css	~/.config/waybar/style.css
-swaync.json	~/.config/swaync/config.json
-swaync.css	~/.config/swaync/style.css
 kitty.conf	~/.config/kitty/kitty.conf
 hypr/land/init.lua	~/.config/hypr/hyprland.lua
 hypr/land/	~/.config/hypr/land
-hypr/idle.conf	~/.config/hypr/hypridle.conf
-hypr/lock.conf	~/.config/hypr/hyprlock.conf
-rofi/desktop.rasi	~/.config/rofi/desktop.rasi
-rofi/emoji.rasi	~/.config/rofi/emoji.rasi
-rofi/power.rasi	~/.config/rofi/power.rasi
-rofi/power.sh	~/.config/rofi/scripts/power.sh
-rofi/tokyonight.rasi	~/.config/rofi/themes/tokyonight.rasinc
-rofimoji.rc	~/.config/rofimoji.rc
+noctalia.toml	~/.config/noctalia/settings.toml

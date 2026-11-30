@@ -2,8 +2,5 @@ zshrc	~/.zshrc
 fastfetch.json	~/.config/fastfetch/config.jsonc
 btop.conf	~/.config/btop/btop.conf
 yazi-theme.toml	~/.config/yazi/theme.toml
-nvim.lua	~/.config/nvim/init.lua
-emacs/init.el	~/.config/emacs/init.el
-emacs/early-init.el	~/.config/emacs/early-init.el
-emacs/	~/.config/emacs/lisp
+doom/	~/.config/doom
 .stylua.toml	~/.config/nvim/.stylua.toml	~/.config/hypr/.stylua.toml

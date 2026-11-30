@@ -2,26 +2,20 @@ local r = require 'land.utils.regex'
 local HYPRLAND = {}
 
 HYPRLAND.apps = {
-  power = 'rofi -show power -theme power -mode power',
+  power = 'noctalia msg panel-toggle session',
   terminal = 'kitty --single-instance',
-  menu = 'rofi -show drun -theme desktop',
-  emoji = 'rofimoji --selector-args "-theme emoji"',
+  menu = 'noctalia msg panel-toggle launcher',
+  emoji = 'noctalia msg panel-toggle launcher /e',
   files = 'thunar',
   notes = 'obsidian',
   password = 'keepassxc',
 }
 
 HYPRLAND.startup = {
-  gui = 'waybar',
   terminal = HYPRLAND.apps.terminal .. ' --start-as hidden',
   background = 'awww-daemon -f abgr',
-  idle = 'hypridle',
-  notifs = 'swaync',
   files = 'thunar --daemon',
   sync = 'syncthing --no-browser',
-  lockscreen = 'hyprlock --no-fade-in --grace 0',
-  filter = 'wlsunset -T 5800 -t 3400 -S 7:00 -s 18:00 -d 3600',
-  polkit = '/usr/lib/hyprpolkitagent/hyprpolkitagent',
 }
 
 local _background = string.match(HYPRLAND.startup.background, '[^ ]+')
@@ -46,13 +40,13 @@ HYPRLAND.floats = {
   { c = 'file-png' },
   { c = 'org.keepassxc.KeePassXC' },
 
-  { c = 'firefox', t = 'Library' },
-  { c = 'thunar', t = r.c { 'Rename.*', 'File Operation Progress.*' } },
+  { c = 'firefox',                              t = 'Library' },
+  { c = 'thunar',                               t = r.c { 'Rename.*', 'File Operation Progress.*' } },
 
-  { c = 'gimp', t = r.n(r.c { '.*- GIMP', 'GNU Image Manipulation Program' }) },
-  { c = 'org.inkscape.Inkscape', t = r.n '.*Inkscape$' },
+  { c = 'gimp',                                 t = r.n(r.c { '.*- GIMP', 'GNU Image Manipulation Program' }) },
+  { c = 'org.inkscape.Inkscape',                t = r.n '.*Inkscape$' },
   { c = r.c { 'obs', 'com.obsproject.Studio' }, t = r.n 'OBS .*' },
-  { c = 'org.kde.krita', t = r.n 'Krita' },
+  { c = 'org.kde.krita',                        t = r.n 'Krita' },
 }
 
 ---@type selections
@@ -63,7 +57,7 @@ HYPRLAND.fullscreens = {
   { c = 'tf_linux64' },
   { t = 'Marble Blast Ultra!.*' },
   { t = 'UltraRebirth.*' },
-  { c = 'steam_app_\\d+', t = '.+' },
+  { c = 'steam_app_\\d+',       t = '.+' },
 }
 
 ---@type resizes

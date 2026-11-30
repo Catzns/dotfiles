@@ -14,7 +14,7 @@ hl.on('monitor.focused', function(mon)
 end)
 -- Track most recent window
 hl.on('window.active', function(win, code)
-  if not win.floating and not win.fullscreen and code ~= 16 then
+  if win and not win.floating and not win.fullscreen and code ~= 16 then
     track.window_active(win)
   end
 end)
