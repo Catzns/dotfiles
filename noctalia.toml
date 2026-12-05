@@ -9,7 +9,16 @@ niri_overview_type_to_launch_enabled = false
 polkit_colorize_icons = true
 polkit_agent = true
 show_location = true
+clipboard_auto_paste = "off"
 clipboard_image_action_command = ""
+
+[shell.screenshot]
+save_to_file = false
+filename_pattern = "%Y-%m-%d %H%M%S"
+append_mode_suffix = false
+confirm_region = true
+region_border_width = 1
+annotate = true
 
 [shell.privacy]
 mic_filter_regex = "com.obsproject.Studio"
@@ -66,12 +75,8 @@ prefix = "s"
 prefix = "w"
 
 [shell.window_switcher]
-colorize_icons = false              # tint application icons with shell.app_icon_color
-style = "carousel"                  # carousel | compact | grid | icons
-mru = false                         # order windows by most recently used (Alt+Tab) instead of workspace layout
-show_caption = true                 # show window titles and application names below previews
-show_count = true                   # show the current and total window count above the previews
-show_app_icon = true                # show application icons over window previews
+style = "grid"
+show_count = false
 
 [shell.screen_corners]
 enabled = true
@@ -126,11 +131,11 @@ builtin = "Tokyo-Night"
 
 [theme.templates]
 builtin_ids = ["gtk3", "gtk4", "qt", "kcolorscheme"]
-community_ids = ["discord", "steam", "obs"]
+community_ids = ["hyprtoolkit", "thunar", "steam", "obs"]
 
 # NOTIFICATIONS
 [notification]
-show_actions = true           # show action buttons; when false, clicking a toast triggers its default action
+show_actions = true
 keep_dismissed_in_history = false
 follow_focused_output = true
 offset_x = 12
@@ -199,7 +204,7 @@ capsule_padding = 3
 capsule_radius = 4
 capsule_border_width = 0
 
-start  = ["workspaces"]
+start  = ["switcher", "taskbar"]
 center = ["privacy", "date", "launcher", "clock"]
 end    = ["tray", "group:sys", "spacer", "group:audio", "spacer", "group:utils", "spacer", "session"]
 
@@ -234,12 +239,36 @@ end    = ["tray", "group:sys", "spacer", "group:audio", "spacer", "group:utils",
 type = "spacer"
 length = 16
 
+[widget.switcher]
+type = "custom_button"
+glyph = "app-window"
+capsule_fill = "outline_variant"
+capsule_radius = 2
+color = "primary"
+
+[widget.switcher.actions]
+left = "window-switcher"
+
 [widget.workspaces]
 focused_output_only = true
 occupied_color = "primary_container"
 empty_color = "surface_container_highest"
 active_pill_size = 2
 font_scale = 1.25
+
+[widget.taskbar]
+focused_output_only = true
+group_by_workspace = true
+group_single_icon_per_app = true
+show_active_indicator = false
+focused_color = "on_primary_container"
+occupied_color = "on_surface_variant"
+empty_color = "on_surface_variant"
+minimal = true
+scale = 1.5
+font_scale = 1.25
+capsule = false
+capsule_radius = 2
 
 [widget.privacy]
 interactive = false

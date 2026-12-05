@@ -12,6 +12,7 @@ HYPRLAND.apps = {
 }
 
 HYPRLAND.startup = {
+  gui = "noctalia",
   terminal = HYPRLAND.apps.terminal .. ' --start-as hidden',
   background = 'awww-daemon -f abgr',
   files = 'thunar --daemon',

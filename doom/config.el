@@ -72,7 +72,10 @@
   :defer t
   :custom
   (treesit-auto-install-grammar 'always))
-(add-to-list 'auto-mode-alist '("\\.toml" . toml-ts-mode))
+(let ((modes '(("\\.toml" . toml-ts-mode))))
+  (dolist (mode modes) (add-to-list 'auto-mode-alist mode)))
+;; JS
+(setq js-indent-level 2)
 
 ;; Terminal
 (use-package! ghostel

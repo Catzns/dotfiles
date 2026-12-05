@@ -31,6 +31,8 @@
   (evil-want-minibuffer t)
   :config
   (add-to-list 'evil-insert-state-modes 'minibuffer-mode)
+  (add-hook! '(magit-mode-hook)
+    (evil-surround-mode -1))
   (defun +evil--always-search-forward (fn &rest args)
     "Advice added to evil-search to keep the directions of n and p consistent."
     (let ((isearch-forward t))

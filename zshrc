@@ -17,7 +17,7 @@ function _len {
 	print "${#${(S%)1//$~ZERO/}}"
 }
 function _buildprompt {
-	if [ "$TERM" = "linux" ]; then
+	if [ "$TERM" = "linux" ] || [ "$TERM" = "xterm-ghostty" ]; then
 		PROMPT=" %F{2}%3~%f -> "
 		RPROMPT="%F{3}%n@%M%F{15} @ %D{%I:%M %p}%f"
 		return
