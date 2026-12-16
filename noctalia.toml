@@ -160,6 +160,14 @@ media = false
 media_volume = false
 privacy = false
 
+[system.monitor]
+cpu_temp_activity_threshold  = 75
+cpu_temp_critical_threshold  = 75
+gpu_temp_activity_threshold  = 84
+gpu_temp_critical_threshold  = 84
+ram_pct_activity_threshold   = 80
+ram_pct_critical_threshold   = 80
+
 # LOCK SCREEN
 [lockscreen]
 blurred_desktop = true

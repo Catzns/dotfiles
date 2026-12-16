@@ -7,14 +7,16 @@ HYPRLAND.apps = {
   menu = 'noctalia msg panel-toggle launcher',
   emoji = 'noctalia msg panel-toggle launcher /e',
   files = 'thunar',
-  notes = 'obsidian',
+  editor = 'emacsclient -c -a ""',
+  browser = 'firefox',
   password = 'keepassxc',
 }
 
 HYPRLAND.startup = {
-  gui = "noctalia",
+  gui = 'noctalia',
   terminal = HYPRLAND.apps.terminal .. ' --start-as hidden',
   background = 'awww-daemon -f abgr',
+  editor = 'emacs --daemon',
   files = 'thunar --daemon',
   sync = 'syncthing --no-browser',
 }
@@ -41,13 +43,13 @@ HYPRLAND.floats = {
   { c = 'file-png' },
   { c = 'org.keepassxc.KeePassXC' },
 
-  { c = 'firefox',                              t = 'Library' },
-  { c = 'thunar',                               t = r.c { 'Rename.*', 'File Operation Progress.*' } },
+  { c = 'firefox', t = 'Library' },
+  { c = 'thunar', t = r.c { 'Rename.*', 'File Operation Progress.*' } },
 
-  { c = 'gimp',                                 t = r.n(r.c { '.*- GIMP', 'GNU Image Manipulation Program' }) },
-  { c = 'org.inkscape.Inkscape',                t = r.n '.*Inkscape$' },
+  { c = 'gimp', t = r.n(r.c { '.*- GIMP', 'GNU Image Manipulation Program' }) },
+  { c = 'org.inkscape.Inkscape', t = r.n '.*Inkscape$' },
   { c = r.c { 'obs', 'com.obsproject.Studio' }, t = r.n 'OBS .*' },
-  { c = 'org.kde.krita',                        t = r.n 'Krita' },
+  { c = 'org.kde.krita', t = r.n 'Krita' },
 }
 
 ---@type selections
@@ -58,7 +60,7 @@ HYPRLAND.fullscreens = {
   { c = 'tf_linux64' },
   { t = 'Marble Blast Ultra!.*' },
   { t = 'UltraRebirth.*' },
-  { c = 'steam_app_\\d+',       t = '.+' },
+  { c = 'steam_app_\\d+', t = '.+' },
 }
 
 ---@type resizes

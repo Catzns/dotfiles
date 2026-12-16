@@ -2,7 +2,7 @@
 
 (use-package! doom
   :custom
-  (doom-font (font-spec :family "JetBrainsMono Nerd Font Propo" :size 13.0))
+  (doom-font (font-spec :family "JetBrainsMono Nerd Font" :size 13.0))
   (doom-serif-font (font-spec :family "GoMono Nerd Font" :size 13.0))
   (doom-symbol-font doom-font)
   (doom-variable-pitch-font (font-spec :family "Noto Serif" :size 12.0)))
@@ -13,6 +13,8 @@
   (display-line-numbers-type 'visual)
   (mode-line-compact t)
   (global-hl-line-sticky-flag nil)
+  (fill-column 74)
+  (server-client-instructions nil)
   ;; Mouse
   (context-menu-mode t)
   (save-interprogram-paste-before-kill t)
@@ -36,16 +38,9 @@
   (vc-auto-revert-mode t)
   (vc-dir-save-some-buffers-on-revert t)
   (vc-find-revision-no-save t)
-  (vc-use-incoming-outgoing-prefixes t)
-  :config
-  (setq-default fringe-indicator-alist
-                (cons '(truncation . nil) fringe-indicator-alist)))
+  (vc-use-incoming-outgoing-prefixes t))
 
-(use-package! org
-  :custom
-  (org-directory "~/Documents/Org/"))
-
-;; Completion
+;;; Completion
 (use-package! vertico
   :defer t
   :custom
@@ -55,7 +50,7 @@
 (with-eval-after-load 'corfu-auto
   (setq corfu-auto nil))
 
-;; Directory
+;;; Directory
 (when (modulep! :emacs dired +dirvish)
 ;;;###autoload
   (defun +default/dired ()
@@ -67,21 +62,57 @@
     (let ((dired-hide-details-preserved-columns nil))
       (apply fn args))))
 
-;; Langs
-(use-package! treesit
-  :defer t
-  :custom
-  (treesit-auto-install-grammar 'always))
-(let ((modes '(("\\.toml" . toml-ts-mode))))
-  (dolist (mode modes) (add-to-list 'auto-mode-alist mode)))
-;; JS
-(setq js-indent-level 2)
-
-;; Terminal
+;;; Terminal
 (use-package! ghostel
   :defer t
   :custom
   (ghostel-module-auto-install 'download))
+
+;;; Zen
+;; (when (modulep! :ui zen)
+;;   (setq! writeroom-added-width-left (+ display-line-numbers-width 2)
+;;          writeroom-mode-line t
+;;          writeroom-width fill-column
+;;          visual-fill-column-adjust-for-text-scale nil)
+;;   ;; Start writeroom automatically in these modes
+;;   (dolist (mode '(org-mode markdown-ts-mode Info-mode Man-mode))
+;;     (add-hook (intern (format "%s-hook" (symbol-name mode))) #'writeroom-mode))
+;;   ;; Don't need no text scaling
+;;   (after! writeroom-mode
+;;     (remove-hook 'writeroom-local-effects #'+zen-enable-text-scaling-mode-h))
+;;   (after! mixed-pitch
+;;     (dolist (face '(info-node info-header-node info-menu-header
+;;                     info-xref info-xref-visited info-header-xref))
+;;       (add-to-list 'mixed-pitch-fixed-pitch-faces face)))
+;;   ;; Widen DOOM docs to acceptable levels
+;;   (after! doom-docs
+;;     (add-hook! 'doom-docs-mode-hook
+;;       (setq-local writeroom-width 85)
+;;       (writeroom-adjust-width nil))))
+
+;;; Langs
+(use-package! treesit
+  :defer t
+  :custom
+  (treesit-auto-install-grammar 'always)
+  :config
+  (let ((modes '(("\\.toml" . toml-ts-mode))))
+    (dolist (mode modes) (add-to-list 'auto-mode-alist mode))))
+(use-package! apheleia
+  :defer t
+  :config
+  (setf (alist-get 'stylua apheleia-formatters) '("stylua" "-s" "-")))
+;; Org
+(use-package! org
+  :defer t
+  :custom
+  (org-directory "~/Documents/Org/"))
+;; JS
+(when (modulep! :lang javascript)
+  (setq js-indent-level 2))
+;; Zsh
+(when (modulep! :lang sh)
+  (add-to-list 'auto-mode-alist '("zshrc" . sh-mode)))
 
 (load! "+binds.el")
 (load! "+aesthetic.el")

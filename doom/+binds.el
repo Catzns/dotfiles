@@ -1,9 +1,17 @@
 ;;; binds --- -*- lexical-binding: t; -*-
 
-(defun +literal-tab ()
-  "I just wanna be puttin a tab here bro"
+(defun +literal-tab-or-override (&rest args)
+  "Insert a literal tab character unless an override on <backtab> exists."
   (interactive)
-  (insert-tab))
+  (let* ((bt (kbd "<backtab>"))
+         (override-major (local-key-binding bt))
+         (override-minor (cdr (seq-find (lambda (m) (not (eq (cdr m) this-command)))
+                                        (minor-mode-key-binding bt)))))
+    (cond
+     (override-minor (apply override-minor args))
+     (override-major (apply override-major args))
+     (t (insert-and-inherit "\t")))))
+
 
 (use-package! which-key
   :defer t
@@ -66,26 +74,25 @@
     (evil-normal-state)
     (evil-visual-restore))
 
+  (defun +evil-window-action (wide narrow &optional count file)
+    "Perform a generic action depending on whether window is WIDE or NARROW."
+    (let ((width (window-pixel-width))
+          (height (* (window-pixel-height) (if (display-graphic-p) 1 2.5))))
+      (if (< height width)
+          (funcall wide count file)
+        (funcall narrow count file))))
   (evil-define-motion +evil-window-split-straight (&optional count file)
     "Split the current window along its minor side."
-    (if (< (* 3 (window-height)) (window-width))
-        (evil-window-split count file)
-      (evil-window-vsplit count file)))
+    (+evil-window-action #'evil-window-split #'evil-window-vsplit count file))
   (evil-define-motion +evil-window-split-across (&optional count file)
     "Split the current window along its major side."
-    (if (> (* 3 (window-height)) (window-width))
-        (evil-window-split count file)
-      (evil-window-vsplit count file)))
+    (+evil-window-action #'evil-window-vsplit #'evil-window-split count file))
   (evil-define-motion +evil-window-new-straight (&optional count file)
     "Split the current window and create a new buffer along its minor side."
-    (if (< (* 3 (window-body-height)) (window-body-width))
-        (evil-window-new count file)
-      (evil-window-vnew count file)))
+    (+evil-window-action #'evil-window-new #'evil-window-vnew count file))
   (evil-define-motion +evil-window-new-across (&optional count file)
     "Split the current window and create a new buffer along its major side."
-    (if (> (* 3 (window-body-height)) (window-body-width))
-        (evil-window-new count file)
-      (evil-window-vnew count file)))
+    (+evil-window-action #'evil-window-vnew #'evil-window-new count file))
 
   (map!
    :m "j" #'evil-next-visual-line
@@ -97,10 +104,11 @@
    :n "M-O" #'+evil/insert-newline-above
    :v "<"         #'+evil-visual-shift-left
    :v ">"         #'+evil-visual-shift-right
-   :i "<backtab>" #'+literal-tab
+   :i "<backtab>" #'+literal-tab-or-override
    :n "<escape>"  #'doom/escape
    :map minibuffer-mode-map
    :n "<escape>" #'doom/escape)
+
 
   (map! :after evil-surround
         :map evil-surround-mode-map
@@ -211,7 +219,7 @@
  (:prefix ("r" . "reload")
           "d" '("Reload documentation"  . doom/reload-docs)
           "e" '("Reload environment"    . doom/reload-env)
-          "f" '("Reload fonts"          . doom/reload-fonts)
+          "f" '("Reload fonts"          . doom/reload-font)
           "p" '("Reload packages"       . doom/reload-packages)
           "r" '("Rebuild configuration" . doom/reload)
           "t" '("Reload theme"          . doom/reload-theme))

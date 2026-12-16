@@ -1,18 +1,26 @@
 ;;; aesthetic --- -*- lexical-binding: t; -*-
 (use-package! emacs
-  :custom
+  :config
+  ;; Disable fringe indicators
+  (setq-default fringe-indicator-alist
+                (cons '(truncation . nil) fringe-indicator-alist))
   ;; Replace vertical-border with window-divider in graphical frames
   (when (display-graphic-p)
     (setq window-divider-default-places t
           window-divider-default-right-width 1
           window-divider-default-bottom-width 1)
     (window-divider-mode t))
-  :config
   ;; Replace vertical-border character in terminal frames
   (unless (display-graphic-p)
     (let ((display-table (or standard-display-table (make-display-table))))
       (set-display-table-slot display-table 'vertical-border (make-glyph-code ?│))
       (setq standard-display-table display-table)))
+  ;; Highlight visual instead of literal lines
+  (defun +hl-line-range ()
+    (save-excursion
+      (cons (progn (beginning-of-visual-line) (point))
+            (progn (beginning-of-visual-line 2) (point)))))
+  (setq hl-line-range-function #'+hl-line-range)
   (setq doom-theme 'tokyo-night))
 
 (use-package! tokyo-night
@@ -95,6 +103,7 @@
   :defer t
   :custom
   (doom-modeline-hud t)
+  (doom-modeline-position-column-line-format '("%l:%C"))
   :config
   (define-advice doom-modeline--create-hud-image
       (:filter-args (args) fill-hud-bg)
@@ -104,7 +113,6 @@
 (use-package! rainbow-delimiters
   :commands rainbow-delimiters-mode
   :hook (prog-mode . rainbow-delimiters-mode))
-
 
 (use-package! indent-bars
   :defer t
@@ -118,3 +126,51 @@
   (indent-bars-pattern ".")
   :config
   (add-hook! 'lisp-mode-hook (setq-local indent-bars-spacing-override 1)))
+
+;; I don't like the stock DOOM zen module
+(use-package! olivetti
+  :defer t
+  :hook (org-mode markdown-ts-mode)
+  :init
+  (add-hook! ('olivetti-mode-on-hook)
+    (mixed-pitch-mode 1)
+    (run-with-timer 0 nil #'text-scale-set 1))
+  (add-hook! ('olivetti-mode-off-hook)
+    (mixed-pitch-mode 1)
+    (text-scale-mode -1))
+  (map!
+   :map 'doom-leader-toggle-map
+   "z" '("Zen mode" . olivetti-mode))
+  :custom
+  (olivetti-body-width fill-column)
+  (olivetti-style nil)
+  :config
+  (define-advice olivetti-scale-width (:around (fun &rest args) mixed-pitch)
+    (let ((width (apply fun args)))
+      (if (bound-and-true-p mixed-pitch-mode)
+          (let ((scale (/ (aref (font-info (font-xlfd-name doom-font t nil)) 11)
+                          (float (aref (font-info (font-xlfd-name doom-variable-pitch-font t nil)) 11)))))
+            (floor (/ width scale)))
+        width)))
+  (after! doom-docs
+    (add-to-list 'doom-docs-view-mode-alist '(olivetti-mode . -1))))
+(use-package! mixed-pitch
+  :defer t
+  :config
+  (dolist (face '(solaire-line-number-face
+                  org-date
+                  org-footnote
+                  org-special-keyword
+                  org-property-value
+                  org-ref-cite-face
+                  org-tag
+                  org-todo-keyword-todo
+                  org-todo-keyword-habt
+                  org-todo-keyword-done
+                  org-todo-keyword-wait
+                  org-todo-keyword-kill
+                  org-todo-keyword-outd
+                  org-todo
+                  org-done
+                  font-lock-comment-face))
+    (add-to-list 'mixed-pitch-fixed-pitch-faces face)))
