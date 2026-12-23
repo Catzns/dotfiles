@@ -68,51 +68,9 @@
   :custom
   (ghostel-module-auto-install 'download))
 
-;;; Zen
-;; (when (modulep! :ui zen)
-;;   (setq! writeroom-added-width-left (+ display-line-numbers-width 2)
-;;          writeroom-mode-line t
-;;          writeroom-width fill-column
-;;          visual-fill-column-adjust-for-text-scale nil)
-;;   ;; Start writeroom automatically in these modes
-;;   (dolist (mode '(org-mode markdown-ts-mode Info-mode Man-mode))
-;;     (add-hook (intern (format "%s-hook" (symbol-name mode))) #'writeroom-mode))
-;;   ;; Don't need no text scaling
-;;   (after! writeroom-mode
-;;     (remove-hook 'writeroom-local-effects #'+zen-enable-text-scaling-mode-h))
-;;   (after! mixed-pitch
-;;     (dolist (face '(info-node info-header-node info-menu-header
-;;                     info-xref info-xref-visited info-header-xref))
-;;       (add-to-list 'mixed-pitch-fixed-pitch-faces face)))
-;;   ;; Widen DOOM docs to acceptable levels
-;;   (after! doom-docs
-;;     (add-hook! 'doom-docs-mode-hook
-;;       (setq-local writeroom-width 85)
-;;       (writeroom-adjust-width nil))))
-
-;;; Langs
-(use-package! treesit
-  :defer t
-  :custom
-  (treesit-auto-install-grammar 'always)
-  :config
-  (let ((modes '(("\\.toml" . toml-ts-mode))))
-    (dolist (mode modes) (add-to-list 'auto-mode-alist mode))))
-(use-package! apheleia
-  :defer t
-  :config
-  (setf (alist-get 'stylua apheleia-formatters) '("stylua" "-s" "-")))
-;; Org
-(use-package! org
-  :defer t
-  :custom
-  (org-directory "~/Documents/Org/"))
-;; JS
-(when (modulep! :lang javascript)
-  (setq js-indent-level 2))
-;; Zsh
-(when (modulep! :lang sh)
-  (add-to-list 'auto-mode-alist '("zshrc" . sh-mode)))
-
 (load! "+binds.el")
+(load! "+lang.el")
 (load! "+aesthetic.el")
+
+;;; config.el ends here
+

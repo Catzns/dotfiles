@@ -7,7 +7,7 @@ hl.bind(k 'Escape', hl.dsp.exec_cmd(v.cmds.logout))
 hl.bind(k 'Q', hl.dsp.exec_cmd(v.apps.power), { desc = '[Q]uit' })
 hl.bind(k 'W', hl.dsp.exec_cmd(v.apps.editor), { desc = '[W]rite' })
 hl.bind(k 'E', hl.dsp.exec_cmd(v.apps.emoji), { desc = '[E]moji' })
-hl.bind(k 'R', hl.dsp.exec_cmd(v.cmds.refresh), { desc = '[R]efresh' })
+hl.bind(k 'R', hl.dsp.exec_cmd(v.cmds.remember), { desc = '[R]emember' })
 hl.bind(k 'P', hl.dsp.exec_cmd(v.apps.password), { desc = '[P]asswords' })
 hl.bind(k 'A', hl.dsp.exec_cmd(v.apps.menu), { desc = '[A]pplication' })
 hl.bind(k 'S', function()
@@ -120,7 +120,7 @@ hl.bind('XF86AudioPrev', hl.dsp.exec_cmd 'playerctl previous', { locked = true }
 -- Screenshot & Colorpicking
 hl.bind('Print', hl.dsp.exec_cmd 'noctalia msg screenshot-fullscreen')
 hl.bind(k 'Print', hl.dsp.exec_cmd 'noctalia msg screenshot-window')
-hl.bind('ALT + Print', hl.dsp.exec_cmd 'hyprpicker -rau 64 -s 4')
+hl.bind('ALT + Print', hl.dsp.exec_cmd 'noctalia msg color-pick')
 
 -- OBS & LiveSplit shortcuts
 for _, key in ipairs { 'bracketleft', 'bracketright', 'backslash', 'Return', 'Backspace' } do

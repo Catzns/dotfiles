@@ -178,6 +178,7 @@ if test -n "$KITTY_INSTALLATION_DIR"; then
 fi
 
 DISTRO=$(lsb_release -si)
+
 case "$DISTRO" in
 	"Arch") ICON="%F{4}" ;;
 	*) ICON="" ;;

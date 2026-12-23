@@ -75,7 +75,21 @@
        `(diredfl-write-priv ((t (:foreground ,tokyo-red))))
        ;; Dirvish
        `(dirvish-hl-line ((t (:inherit hl-line))))
-       `(dirvish-hl-line-inactive ((t (:inherit hl-line-nonselected)))))))
+       `(dirvish-hl-line-inactive ((t (:inherit hl-line-nonselected))))
+       ;; Org-modern
+       `(org-modern-date-active ((t (:foreground ,tokyo-cyan :inherit org-modern-label))))
+       `(org-modern-date-inactive ((t (:foreground ,tokyo-git-change :inherit org-modern-label))))
+       `(org-modern-time-active ((t (:inherit org-modern-date-active))))
+       `(org-modern-time-inactive ((t (:inherit org-modern-date-inactive))))
+       `(org-modern-progress-complete ((t (:background ,tokyo-terminal-blk))))
+       `(org-modern-progress-incomplete ((t (:background ,tokyo-bg-dark))))
+       `(org-modern-done ((t (:foreground ,tokyo-green :inherit org-modern-label))))
+       `(org-modern-internal-target ((t (:foreground ,tokyo-comment :inherit org-modern-label))))
+       `(org-modern-radio-target ((t (:inherit org-modern-internal-target))))
+       `(org-modern-tag ((t (:weight light :foreground ,tokyo-fg-muted :inherit org-modern-label))))
+       `(org-modern-todo ((t (:weight semibold :inherit (org-todo org-modern-label)))))
+       `(org-modern-priority ((t (:weight semibold :inherit (org-priority org-modern-label)))))
+       `(org-modern-horizontal-rule ((t (:underline (:color ,tokyo-fg-gutter))))))))
   (add-hook 'tokyo-night-after-load-hook #'tokyo-night--override))
 
 (use-package! auto-dim-other-buffers
@@ -132,12 +146,14 @@
   :defer t
   :hook (org-mode markdown-ts-mode)
   :init
-  (add-hook! ('olivetti-mode-on-hook)
-    (mixed-pitch-mode 1)
-    (run-with-timer 0 nil #'text-scale-set 1))
-  (add-hook! ('olivetti-mode-off-hook)
-    (mixed-pitch-mode 1)
-    (text-scale-mode -1))
+  (add-hook! ('olivetti-mode-hook)
+    (with-current-buffer (current-buffer)
+      (if olivetti-mode
+          (progn
+            (mixed-pitch-mode 1)
+            (text-scale-set 1))
+        (mixed-pitch-mode -1)
+        (text-scale-mode -1))))
   (map!
    :map 'doom-leader-toggle-map
    "z" '("Zen mode" . olivetti-mode))
@@ -174,3 +190,5 @@
                   org-done
                   font-lock-comment-face))
     (add-to-list 'mixed-pitch-fixed-pitch-faces face)))
+
+;;; +aesthetic.el ends here

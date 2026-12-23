@@ -130,7 +130,7 @@ enabled = false
 builtin = "Tokyo-Night"
 
 [theme.templates]
-builtin_ids = ["gtk3", "gtk4", "qt", "kcolorscheme"]
+builtin_ids = ["gtk3", "gtk4", "qt", "kcolorscheme", "luciole"]
 community_ids = ["hyprtoolkit", "thunar", "steam", "obs"]
 
 # NOTIFICATIONS

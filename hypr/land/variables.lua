@@ -21,16 +21,8 @@ HYPRLAND.startup = {
   sync = 'syncthing --no-browser',
 }
 
-local _background = string.match(HYPRLAND.startup.background, '[^ ]+')
 HYPRLAND.cmds = {
-  refresh = string.format(
-    'pkill -SIGUSR2 %s; pkill %s; %s; pkill %s; %s',
-    HYPRLAND.startup.gui,
-    HYPRLAND.startup.idle,
-    HYPRLAND.startup.idle,
-    _background,
-    _background
-  ),
+  remember = 'org-capture',
   logout = 'loginctl terminate-user ""',
 }
 
@@ -50,6 +42,7 @@ HYPRLAND.floats = {
   { c = 'org.inkscape.Inkscape', t = r.n '.*Inkscape$' },
   { c = r.c { 'obs', 'com.obsproject.Studio' }, t = r.n 'OBS .*' },
   { c = 'org.kde.krita', t = r.n 'Krita' },
+  { c = 'emacs', t = 'doom-capture' },
 }
 
 ---@type selections
