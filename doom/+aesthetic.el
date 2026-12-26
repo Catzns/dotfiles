@@ -23,6 +23,28 @@
   (setq hl-line-range-function #'+hl-line-range)
   (setq doom-theme 'tokyo-night))
 
+(define-advice +dashboard-draw-ascii-banner-fn (:override () logo)
+  (propertize
+   (string-join
+    '("\n            .d#%%%8888%%%#b.            "
+      "        1%8%U'````````````'U%8%l        "
+      "     d8U:` ` `    <3#%$$$b  ` `:08b     "
+      "   d8U'               )%@%%)     '08b   "
+      "  dU        d$$$88@&#%%@@@P         0b  "
+      " dU        (&&&&&(`     ``           0b "
+      ":u          ':0788$:,,                u:"
+      "H.               >e8&&#%3>            .H"
+      "H.       ,d%%$$%&&&7'`                .H"
+      ":n      (#%%&%(''`                   .n:"
+      " 9n      (#%%&&@::..      ..        .nP "
+      "  9n      ':##%&&@@@&&$&%7$@&)    ..nP  "
+      "   98n,            ,..)&@7$'`  ..,n8P   "
+      "     98l:     <3##%%$$$'  .....:n8P     "
+      "        9%8%l,............,1%8%P        "
+      "            '9#%%%8888%%%#P'            ")
+    "\n")
+   'face '+dashboard-banner))
+
 (use-package! tokyo-night
   :defer t
   :custom
@@ -151,9 +173,10 @@
       (if olivetti-mode
           (progn
             (mixed-pitch-mode 1)
-            (text-scale-set 1))
+            (run-with-timer 0 nil #'text-scale-set 1))
+        ;;text-scale needs to defer until Olivetti can hook into text-scale-mode at startup
         (mixed-pitch-mode -1)
-        (text-scale-mode -1))))
+        (run-with-timer 0 nil #'text-scale-set 0))))
   (map!
    :map 'doom-leader-toggle-map
    "z" '("Zen mode" . olivetti-mode))

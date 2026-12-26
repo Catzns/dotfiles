@@ -6,7 +6,7 @@ HYPRLAND.apps = {
   terminal = 'kitty --single-instance',
   menu = 'noctalia msg panel-toggle launcher',
   emoji = 'noctalia msg panel-toggle launcher /e',
-  files = 'thunar',
+  files = 'luciole',
   editor = 'emacsclient -c -a ""',
   browser = 'firefox',
   password = 'keepassxc',
@@ -17,7 +17,6 @@ HYPRLAND.startup = {
   terminal = HYPRLAND.apps.terminal .. ' --start-as hidden',
   background = 'awww-daemon -f abgr',
   editor = 'emacs --daemon',
-  files = 'thunar --daemon',
   sync = 'syncthing --no-browser',
 }
 
